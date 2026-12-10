@@ -24,6 +24,30 @@
           "value": "最优常数衡量对称模的三角不等式在所有矩阵阶数、加项个数和对称范数下的统一损失。"
         }
       },
+      "review": {
+        "boundary_cases": "Includes n = 1, m = 1, singular and zero matrices, and arbitrary real comparison coefficients. The all-zero family produces equality. A nonzero single summand requires c ≥ 1. The norm and root conditions do not require invertibility or normalized norms.",
+        "correspondence": {
+          "conclusion": "The norm of the symmetric modulus of the sum is at most c times the norm of the sum of symmetric moduli. The least real coefficient for which this is universally true is asserted to be Real.sqrt 2.",
+          "correspondence": "Mat, IsModulus, IsSymmetricModulus, IsSymmetricNorm and IsUniformBound preserve the matrix domain, both modulus operations, norm axioms, unitary invariance, universal quantifiers and direction of the source inequality. IsLeast encodes both membership and the lower-bound obligation.",
+          "definitions": "The domain is the paper default complex matrix space. Right moduli are the unique positive semidefinite square roots of adjoint products, symmetric moduli are their arithmetic means, and symmetric norms are norms invariant under independent left and right unitary multiplication.",
+          "hypotheses": "Dimensions and family lengths range over arbitrary positive integers, entries are arbitrary complex numbers, and the norm ranges over all symmetric norms. The square-root predicates hold for the full sum and each separate summand.",
+          "reviewer": "site-review-zHwfL4UzqPSwk9sJ1IjlbnM9rj9m8mmSXEl65w3Wjqg",
+          "scope": "Question 2.6 has separate eigenvalue and symmetric-norm branches. The frozen target is the symmetric-norm branch across all complex finite dimensions and nonempty finite families. The optional real-matrix reading in section 1 is a distinct field specialization. The paper gives admissibility and asks sharpness in this version.",
+          "source_statement": "The second branch of Question 2.6 on printed and PDF page 4 asks if √2 is the best possible coefficient in the symmetric-norm estimate of Corollary 2.5. The frozen README defines real admissible coefficients and asks for their least member."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib and uses finite matrices, complex scalars, conjugate transpose, positive semidefiniteness, unitaryGroup, finite sums and real order and square root. Mathematical correspondence uses the standard existence and uniqueness of the positive semidefinite square root. Elaboration and proof verification are assigned to the service and repository CI.",
+        "domains": "Complex n by n matrices with positive natural dimension n, summands indexed by Fin m with m positive, arbitrary norm functions to ℝ, and coefficients c in ℝ. Matrix.unitaryGroup restricts the norm invariance to all pairs of unitaries.",
+        "evidence": {
+          "audit_sha256": "35388714d62bacee9f28be7906f870d24a871b376007fc09bcabeaee7277944c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4e2614842db0c7ec1d433f2f5baf792d00707c57e36ee81f81c9f8443ceed0a3"
+        },
+        "nonvacuity": "Every positive-dimensional complex matrix space has a symmetric norm, such as the Frobenius norm. Every matrix has its unique positive semidefinite right modulus including at zero. Thus all genuine source cases admit witnesses for the full sum and summands. Corollary 2.5 gives a mathematical admissible coefficient.",
+        "preparer": "site-publication-2e94f8d59d39198a5c01611d37b148503f82edef",
+        "reviewer": "site-review-zHwfL4UzqPSwk9sJ1IjlbnM9rj9m8mmSXEl65w3Wjqg",
+        "source_sha256": "e2e6ba8c262290db44b04267ae28738aa23b1e94cc2230e0478e565e743c91a8",
+        "target_digest": "0162ae06a732f5f31d5e18f5799f2f55ca1d20bb634a51adbbb4099f4fb86081"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Bourin",
@@ -35,7 +59,7 @@
         "revision": "2e94f8d59d39198a5c01611d37b148503f82edef",
         "sha256": "e2e6ba8c262290db44b04267ae28738aa23b1e94cc2230e0478e565e743c91a8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0162ae06a732f5f31d5e18f5799f2f55ca1d20bb634a51adbbb4099f4fb86081"
     }
   }

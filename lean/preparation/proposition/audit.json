@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimensions one and family lengths one are included. Singular matrices, the zero matrix and zero summands are admitted.",
+      "clause": "matrix-family",
+      "conclusion": "Uniform admissibility subsequently imposes the displayed inequality for each such family and each symmetric norm.",
+      "definitions": "Mat n is the full complex square matrix space Matrix (Fin n) (Fin n) ℂ, and Fin m indexes the m summands of the source.",
+      "dependencies": "This range uses Mathlib natural numbers, finite indices, complex scalars, matrices and finite sums. The finite indexing only changes the starting index.",
+      "hypotheses": "Positivity of n and m implements the usual matrix dimension and nonempty finite family conventions. There is no restriction on any entry or summand.",
+      "nonvacuity": "Take n = m = 1 and a one-by-one nonzero matrix, which demonstrates that the family domain is inhabited.",
+      "quantifiers": "The two natural-number binders range independently over all strictly positive dimensions and family lengths, followed by every indexed family.",
+      "scope_and_credit": "Section 1 page 1 defines Mn over the complex field by default and also mentions a real reading. Corollary 2.5 page 4 supplies the family quantification. The frozen text adopts the default complex version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive square root is defined for singular X*X including zero, and the square root of zero is zero.",
+      "clause": "right-modulus",
+      "conclusion": "A witness P is precisely the right modulus occurring in the paper, by existence and uniqueness of the positive semidefinite square root in finite dimensions.",
+      "definitions": "Matrix.conjTranspose X is X* and the ordinary matrix square P * P equals X*X. PosSemidef selects its positive semidefinite square root.",
+      "dependencies": "The correspondence relies on the standard finite-dimensional positive square-root theorem and Mathlib PosSemidef and matrix multiplication.",
+      "hypotheses": "No invertibility or normality is imposed on X. The sole extra witness conditions are positivity and the exact matrix square identity.",
+      "nonvacuity": "The product X*X is positive semidefinite for every X. Its positive square root exists; at X = I one may explicitly take P = I.",
+      "quantifiers": "For each arbitrary square matrix X the predicate characterizes any candidate right modulus P of the same dimension.",
+      "scope_and_credit": "Page 1, section 1, defines the right modulus of a general matrix. The positivity condition spells out the conventional square root in that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both moduli vanish. For a Hermitian or normal matrix the two right moduli agree, and averaging retains that common value.",
+      "clause": "symmetric-modulus",
+      "conclusion": "The identity for P is the arithmetic average of the two moduli. It matches the paper symmetric modulus with no change of factors.",
+      "definitions": "R is the right modulus of X, L is the right modulus of X* and the real factor one-half is embedded in ℂ for matrix scalar multiplication.",
+      "dependencies": "Uses the preceding right-modulus predicate, involutivity of conjugate transpose and ordinary complex matrix addition and scalar multiplication.",
+      "hypotheses": "Both square roots have positivity and their required square identities through IsModulus. They are taken in the same matrix space.",
+      "nonvacuity": "The two Gram products are positive semidefinite and each has a unique positive square root, so a symmetric modulus exists for every matrix including zero.",
+      "quantifiers": "For every X and candidate P the witnesses R and L are quantified existentially within the modulus predicate, and their values are uniquely determined.",
+      "scope_and_credit": "Section 1 page 1 defines the symmetric modulus separately from the quadratic symmetric modulus. This target uses the arithmetic mean stated in the former definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In particular N 0 = 0. In dimension one the complex absolute value gives a symmetric norm. No normalization of N at the identity is required.",
+      "clause": "symmetric-norm",
+      "conclusion": "Every symmetric norm of the paper satisfies the predicate, and each function satisfying it is a symmetric norm in the stated sense.",
+      "definitions": "Nonnegativity, definiteness, subadditivity and absolute complex homogeneity are the norm axioms. The final conjunct imposes two-sided unitary invariance.",
+      "dependencies": "Uses real arithmetic, the complex scalar absolute value, ordinary matrix operations and Mathlib Matrix.unitaryGroup. There is no reliance on a choice of a particular norm instance.",
+      "hypotheses": "Only these norm axioms and unitary invariance are required. Matrix.unitaryGroup restricts U and V exactly to unitary matrices of the given size.",
+      "nonvacuity": "The Frobenius and spectral operator norms are examples in every positive finite dimension, so the universal norm quantifier is substantive.",
+      "quantifiers": "The candidate norm is any real-valued function N on Mat n, and its properties quantify over all matrices, complex scalars and independent pairs of unitaries.",
+      "scope_and_credit": "Section 2 page 3 explicitly identifies symmetric norms with unitarily invariant norms before Corollary 2.5. The source question ranges over all such norms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a zero family the inequality becomes 0 ≤ 0 for any real c. A single nonzero summand gives N P ≤ c * N P, requiring c ≥ 1. Negative coefficients are therefore handled by the same universal predicate.",
+      "clause": "uniform-inequality",
+      "conclusion": "The real inequality is N S ≤ c * N (∑ k, P k), with the norm outside each sum of moduli on the right and the symmetric modulus taken after summing on the left.",
+      "definitions": "S characterizes the symmetric modulus of the full sum and P k characterizes the symmetric modulus of the kth summand. N applies to S and the sum of the P k.",
+      "dependencies": "Uses IsSymmetricNorm, IsSymmetricModulus, finite summation and real multiplication and order. The relational witnesses are equivalent to applying the square-root operation even when matrices are singular.",
+      "hypotheses": "The norm predicate is required before the modulus predicates. Existence and uniqueness of the finite-dimensional positive square roots ensure that the witness formulation encompasses all actual sums and summands.",
+      "nonvacuity": "Every finite family has the specified symmetric moduli by the square-root theorem. In dimension one a nonzero example and the absolute-value norm give a nonzero right-hand norm.",
+      "quantifiers": "For each positive n and m, every family X and every symmetric norm N, universally quantify S and the family P of modulus witnesses satisfying the displayed hypotheses.",
+      "scope_and_credit": "Corollary 2.5 on page 4 proves this bound at c = √2, derived from Corollary 2.3 by the triangle inequality for symmetric norms as stated on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real.sqrt 2 is positive. All real comparison coefficients, including zero and negative values, are allowed. Membership requires attainment of the proposed least value.",
+      "clause": "least-coefficient",
+      "conclusion": "The target asks whether √2 itself works and whether every admissible coefficient is at least √2. This encodes the affirmative proposition of the optimality question, permitting proof or disproof.",
+      "definitions": "The set comprehension contains exactly the real c satisfying IsUniformBound. IsLeast asserts membership of Real.sqrt 2 and that Real.sqrt 2 is a lower bound of this set.",
+      "dependencies": "Uses the preceding uniform bound predicate, Mathlib real square root and IsLeast. Proving the full target entails both the uniform estimate and its sharpness in the represented class.",
+      "hypotheses": "Admissibility has precisely the norm and modulus conditions recorded above. There is no dimension, family-length, norm-type or polar-Hermitian restriction on the comparison.",
+      "nonvacuity": "Corollary 2.5 supplies mathematical evidence that the set is nonempty and √2 belongs to it. The one-summand examples also ensure the lower-bound comparison has mathematical content.",
+      "quantifiers": "A single real coefficient must work uniformly for all positive dimensions, lengths, families and symmetric norms. Minimality compares it with every real admissible coefficient.",
+      "scope_and_credit": "Question 2.6 page 4 explicitly asks about the constants in Corollaries 2.4 and 2.5. This target isolates the latter symmetric-norm branch. The eigenvalue branch and the normal-matrix question have their own coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e2614842db0c7ec1d433f2f5baf792d00707c57e36ee81f81c9f8443ceed0a3",
+  "repository": "lean4human/L4H-20261210-061442-1B41-BourinLeeSymmetricNormSqrtTwo",
+  "reviewer_operation": "site-review-zHwfL4UzqPSwk9sJ1IjlbnM9rj9m8mmSXEl65w3Wjqg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independently read arXiv:2602.19607v1 text gives the complex domain and two modulus definitions on page 1, identifies symmetric norms on page 3, states Corollary 2.5 and poses both branches of Question 2.6 on page 4. The frozen original explicitly selects the symmetric-norm branch, and the six anchored clauses cover its domain, both modulus definitions, norm definition, full uniform inequality and attained minimum. The universal witness predicates encode the uniquely determined moduli for every source matrix, including singular ones. The upper bound is credited to the source authors and optimality remains the proposition under review. The decoded bilingual content preserves the same definitions and inequality.",
+  "source_digest": "e2e6ba8c262290db44b04267ae28738aa23b1e94cc2230e0478e565e743c91a8",
+  "target_id": "proposition"
+}
