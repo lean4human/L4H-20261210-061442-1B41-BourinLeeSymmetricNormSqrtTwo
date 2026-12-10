@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061442-1B41-BourinLeeSymmetricNormSqrtTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Call a real number $c$ admissible if the following inequality holds for every pair of positive integers $n,m$, every family $X_1,\\ldots,X_m\\in M_n(\\mathbb C)$, and every symmetric norm $\\|\\cdot\\|$ on $M_n(\\mathbb C)$.\n\n$$\n\\left\\|\\left|\\sum_{k=1}^{m}X_k\\right|_{\\mathrm{sym}}\\right\\| \\le c\\,\\left\\|\\sum_{k=1}^{m}|X_k|_{\\mathrm{sym}}\\right\\|.\n$$\n\nIs $\\sqrt{2}$ the smallest admissible value? Corollary 2.5 shows that $\\sqrt{2}$ is admissible.",
+          "title": "Bourin–Lee Question 2.6 on the optimal symmetric norm bound",
+          "value": "The optimal value measures the loss in the triangle inequality for the symmetric modulus uniformly over matrix sizes, numbers of summands and symmetric norms."
+        },
+        "zh": {
+          "statement": "设 $c$ 为实数。如果对任意正整数 $n,m$、任意矩阵族 $X_1,\\ldots,X_m\\in M_n(\\mathbb C)$ 以及 $M_n(\\mathbb C)$ 上的任意对称范数 $\\|\\cdot\\|$，下列不等式都成立，就称 $c$ 为可取常数。\n\n$$\n\\left\\|\\left|\\sum_{k=1}^{m}X_k\\right|_{\\mathrm{sym}}\\right\\| \\le c\\,\\left\\|\\sum_{k=1}^{m}|X_k|_{\\mathrm{sym}}\\right\\|.\n$$\n\n$\\sqrt{2}$ 是否为最小的可取常数？推论 2.5 已证明 $\\sqrt{2}$ 可取。",
+          "title": "Bourin–Lee 问题 2.6 中对称范数不等式的最优常数",
+          "value": "最优常数衡量对称模的三角不等式在所有矩阵阶数、加项个数和对称范数下的统一损失。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Bourin",
+          "Eun-Young Lee"
+        ],
+        "locator": "§2, Question 2.6, printed and PDF p. 4, specifically the part about Corollary 2.5 on the same page.",
+        "path": "README.md",
+        "prior_credit": "Bourin and Lee prove the uniform bound at $c=\\sqrt{2}$ in Corollary 2.5 and ask whether it is optimal in Question 2.6. On p. 2 they credit Teng Zhang with the two-matrix operator norm example that rules out $c=1$ in general. Corollary 3.7 establishes $c=1$ when the sum is polar Hermitian.",
+        "revision": "2e94f8d59d39198a5c01611d37b148503f82edef",
+        "sha256": "e2e6ba8c262290db44b04267ae28738aa23b1e94cc2230e0478e565e743c91a8"
+      },
+      "state": "preparing",
+      "target_digest": "0162ae06a732f5f31d5e18f5799f2f55ca1d20bb634a51adbbb4099f4fb86081"
+    }
+  }
 }
