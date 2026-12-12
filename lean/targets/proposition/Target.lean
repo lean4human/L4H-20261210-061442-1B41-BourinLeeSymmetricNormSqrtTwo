@@ -12,6 +12,7 @@ def BourinLeeSymmetricNorm.IsSymmetricNorm {n : ℕ} (N : BourinLeeSymmetricNorm
   (∀ (U V : Matrix.unitaryGroup (Fin n) ℂ) A,
     N ((U : BourinLeeSymmetricNorm.Mat n) * A * (V : BourinLeeSymmetricNorm.Mat n)) = N A)
 
+open scoped ComplexOrder in
 def BourinLeeSymmetricNorm.IsModulus {n : ℕ} (X P : BourinLeeSymmetricNorm.Mat n) : Prop :=
   P.PosSemidef ∧ P * P = Matrix.conjTranspose X * X
 
