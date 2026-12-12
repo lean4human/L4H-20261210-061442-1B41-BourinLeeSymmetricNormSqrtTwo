@@ -32,11 +32,11 @@
         "locator": "§2, Question 2.6, printed and PDF p. 4, specifically the part about Corollary 2.5 on the same page.",
         "path": "README.md",
         "prior_credit": "Bourin and Lee prove the uniform bound at $c=\\sqrt{2}$ in Corollary 2.5 and ask whether it is optimal in Question 2.6. On p. 2 they credit Teng Zhang with the two-matrix operator norm example that rules out $c=1$ in general. Corollary 3.7 establishes $c=1$ when the sum is polar Hermitian.",
-        "revision": "2e94f8d59d39198a5c01611d37b148503f82edef",
-        "sha256": "e2e6ba8c262290db44b04267ae28738aa23b1e94cc2230e0478e565e743c91a8"
+        "revision": "354354ca1a1cec4b07b245b3365f9f07a5e7d2ab",
+        "sha256": "a1a955c7b9d4e6bfc4adf73e7bf0d73a29f1b6bdb224eda07638190cea773ad1"
       },
       "state": "preparing",
-      "target_digest": "0162ae06a732f5f31d5e18f5799f2f55ca1d20bb634a51adbbb4099f4fb86081"
+      "target_digest": "2313501f6f082bc3274c3b9e1ef7564bbeff07218258be21141003dc764c1cf4"
     }
   }
 }
